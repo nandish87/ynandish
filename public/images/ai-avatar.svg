@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#311042" />
+    </linearGradient>
+    <linearGradient id="cyberCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff" />
+      <stop offset="100%" stop-color="#7928ca" />
+    </linearGradient>
+    <linearGradient id="neonPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff007f" />
+      <stop offset="100%" stop-color="#7928ca" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="500" fill="url(#bgGrad)" />
+
+  <!-- Cyber grid lines -->
+  <g stroke="rgba(0, 245, 255, 0.15)" stroke-width="1">
+    <line x1="50" y1="0" x2="50" y2="500" />
+    <line x1="150" y1="0" x2="150" y2="500" />
+    <line x1="250" y1="0" x2="250" y2="500" />
+    <line x1="350" y1="0" x2="350" y2="500" />
+    <line x1="450" y1="0" x2="450" y2="500" />
+    <line x1="0" y1="100" x2="500" y2="100" />
+    <line x1="0" y1="200" x2="500" y2="200" />
+    <line x1="0" y1="300" x2="500" y2="300" />
+    <line x1="0" y1="400" x2="500" y2="400" />
+  </g>
+
+  <!-- Glowing holographic circle -->
+  <circle cx="250" cy="230" r="160" fill="none" stroke="url(#cyberCyan)" stroke-width="3" stroke-dasharray="10 6" opacity="0.8" />
+  <circle cx="250" cy="230" r="175" fill="none" stroke="url(#neonPink)" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.6" />
+
+  <!-- AI Avatar Silhouette / Stylized Cyber Portrait -->
+  <!-- Shoulders & Coat -->
+  <path d="M120 460 C 140 380, 200 360, 250 360 C 300 360, 360 380, 380 460 Z" fill="#131b2e" stroke="url(#cyberCyan)" stroke-width="2" />
+  <path d="M200 360 L 250 420 L 300 360 Z" fill="#0b0f19" stroke="#00f5ff" stroke-width="1.5" />
+
+  <!-- Neck -->
+  <rect x="230" y="280" width="40" height="90" rx="10" fill="#2d3748" />
+  <!-- Cyber neck lines -->
+  <line x1="238" y1="310" x2="262" y2="310" stroke="#00f5ff" stroke-width="2" />
+  <line x1="238" y1="330" x2="262" y2="330" stroke="#ff007f" stroke-width="2" />
+
+  <!-- Head -->
+  <ellipse cx="250" cy="220" rx="70" ry="85" fill="#1e293b" stroke="url(#cyberCyan)" stroke-width="2" />
+
+  <!-- Cybernetic side circuit -->
+  <path d="M190 200 L 210 200 L 220 220 L 210 240 L 190 240" fill="none" stroke="#00f5ff" stroke-width="2" filter="url(#glow)" />
+  <circle cx="210" cy="200" r="3" fill="#00f5ff" />
+  <circle cx="220" cy="220" r="3" fill="#00f5ff" />
+  <circle cx="210" cy="240" r="3" fill="#00f5ff" />
+
+  <!-- Futuristic Cyber Visor / Glowing Glasses -->
+  <path d="M195 195 Q 250 205 305 195 L 300 225 Q 250 235 200 225 Z" fill="#0f172a" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" />
+  <rect x="205" y="202" width="90" height="15" rx="3" fill="url(#cyberCyan)" opacity="0.85" filter="url(#glow)" />
+  <line x1="210" y1="210" x2="290" y2="210" stroke="#ffffff" stroke-width="2" opacity="0.9" />
+
+  <!-- Hair / Cyberpunk spikes -->
+  <path d="M180 180 C 185 130, 240 110, 280 120 C 310 130, 325 150, 325 185 C 320 160, 290 145, 250 145 C 210 145, 190 165, 180 180 Z" fill="url(#neonPink)" filter="url(#glow)" />
+  <path d="M210 135 L 230 90 L 255 125 L 285 95 L 305 135" fill="none" stroke="#ff007f" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Cyber HUD Elements & Data Nodes -->
+  <text x="250" y="475" text-anchor="middle" fill="#00f5ff" font-family="'Courier New', monospace" font-size="14" font-weight="bold" letter-spacing="4">AI // SYNTHETIC AVATAR</text>
+  <circle cx="80" cy="120" r="4" fill="#00f5ff" filter="url(#glow)" />
+  <circle cx="420" cy="150" r="5" fill="#ff007f" filter="url(#glow)" />
+  <circle cx="410" cy="380" r="3" fill="#00f5ff" />
+  <circle cx="90" cy="350" r="4" fill="#ff007f" />
+</svg>
