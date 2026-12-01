@@ -7,7 +7,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
-import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -60,9 +59,6 @@ export default function App() {
 
         {/* Interactive Projects Showcase */}
         <Projects projects={portfolioData.projects} theme={theme} />
-
-        {/* Career & Experience Timeline */}
-        <Experience timeline={portfolioData.timeline} theme={theme} />
 
         {/* Contact & Inquiry Section */}
         <Contact personal={portfolioData.personal} theme={theme} />
