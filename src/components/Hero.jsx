@@ -1,55 +1,99 @@
 import React from 'react';
-import { ArrowDown, Mail, Sparkles, FolderGit2, Send } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon, TwitterIcon } from './SocialIcons';
+import { motion } from 'framer-motion';
+import { ArrowDown, Mail, FolderGit2, Send, Sun, Sunset, Moon } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import InteractiveFloatingPhoto from './InteractiveFloatingPhoto';
 
-export default function Hero({ personal, photoSettings, stats }) {
+export default function Hero({ personal, photoSettings, stats, theme, activeAtmosphere }) {
+  const atmosphereMeta = {
+    day: { icon: Sun, text: 'Daylight Atmosphere', color: 'text-amber-600' },
+    evening: { icon: Sunset, text: 'Evening Golden Hour', color: 'text-rose-600' },
+    night: { icon: Moon, text: 'Starlit Night Sky', color: 'text-cyan-300' },
+  }[activeAtmosphere] || { icon: Sun, text: 'Daylight Atmosphere', color: 'text-amber-600' };
+
+  const AtmoIcon = atmosphereMeta.icon;
+
   return (
     <section
       id="hero"
       className="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center text-center z-10">
-        
-        {/* Availability Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-medium mb-6 backdrop-blur-md animate-in fade-in duration-500">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span>{personal.availability}</span>
-        </div>
+        {/* Status & Live Time Atmosphere Pills */}
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-wrap items-center justify-center gap-2.5 mb-6"
+        >
+          <div
+            className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs sm:text-sm font-medium backdrop-blur-md ${
+              theme.isDark
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/15 border-emerald-600/30 text-emerald-800'
+            }`}
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span>{personal.availability}</span>
+          </div>
+
+          <div
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-md ${theme.pillButton}`}
+          >
+            <AtmoIcon className={`w-3.5 h-3.5 ${atmosphereMeta.color}`} />
+            <span>{atmosphereMeta.text}</span>
+          </div>
+        </motion.div>
 
         {/* Hero Title */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-2">
-          Hello, I'm <span className="text-gradient">{personal.name}</span>
-        </h1>
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className={`text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-2 ${theme.textPrimary}`}
+        >
+          Hello, I'm <span className={theme.headingGradient}>{personal.name}</span>
+        </motion.h1>
 
-        {/* =========================================================================
-            CENTERPIECE: Interactive Floating Photo with 3D Float, Hover Popup & Auto-Switch
-            Centered directly on screen for desktop, laptops, and mobile!
-           ========================================================================= */}
-        <div className="w-full flex justify-center items-center my-4 sm:my-6">
+        {/* CENTERPIECE: Interactive Floating Photo with 3D Float, Hover Popup & Auto-Switch */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.18 }}
+          className="w-full flex justify-center items-center my-4 sm:my-6"
+        >
           <InteractiveFloatingPhoto
             aiImage={photoSettings.aiImage}
             realImage={photoSettings.realImage}
             autoSwitchSeconds={photoSettings.autoSwitchSeconds}
-            aiLabel={photoSettings.aiLabel}
-            realLabel={photoSettings.realLabel}
             tooltipText={photoSettings.tooltipText}
+            theme={theme}
           />
-        </div>
+        </motion.div>
 
         {/* Brief Tagline / Mission */}
-        <p className="max-w-2xl text-slate-400 text-sm sm:text-base md:text-lg mb-8 leading-relaxed">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.28 }}
+          className={`max-w-2xl text-sm sm:text-base md:text-lg mb-8 leading-relaxed ${theme.textMuted}`}
+        >
           {personal.bio}
-        </p>
+        </motion.p>
 
         {/* Call-to-Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.36 }}
+          className="flex flex-wrap items-center justify-center gap-4 mb-12"
+        >
           <a
             href="#projects"
-            className="group px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-semibold text-sm sm:text-base shadow-xl shadow-indigo-500/25 hover:shadow-cyan-500/35 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2"
+            className="group px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-semibold text-sm sm:text-base shadow-xl shadow-indigo-500/25 hover:shadow-cyan-500/35 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2"
           >
             <FolderGit2 className="w-4 h-4 group-hover:rotate-12 transition-transform" />
             <span>Explore Projects</span>
@@ -57,12 +101,12 @@ export default function Hero({ personal, photoSettings, stats }) {
 
           <a
             href="#contact"
-            className="px-7 py-3.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white font-semibold text-sm sm:text-base border border-white/10 hover:border-white/30 backdrop-blur-md shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2"
+            className={`px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2 ${theme.pillButton}`}
           >
-            <Send className="w-4 h-4 text-cyan-400" />
+            <Send className="w-4 h-4 text-sky-500" />
             <span>Get In Touch</span>
           </a>
-        </div>
+        </motion.div>
 
         {/* Social Icons Strip */}
         <div className="flex items-center gap-3 sm:gap-4 mb-12">
@@ -71,7 +115,7 @@ export default function Hero({ personal, photoSettings, stats }) {
               href={personal.github}
               target="_blank"
               rel="noreferrer"
-              className="p-3 rounded-full bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all duration-200"
+              className={`p-3 rounded-full transition-all duration-200 hover:-translate-y-1 ${theme.socialButton}`}
               aria-label="GitHub Profile"
               title="GitHub Profile"
             >
@@ -83,7 +127,7 @@ export default function Hero({ personal, photoSettings, stats }) {
               href={personal.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="p-3 rounded-full bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all duration-200"
+              className={`p-3 rounded-full transition-all duration-200 hover:-translate-y-1 ${theme.socialButton}`}
               aria-label="LinkedIn Profile"
               title="LinkedIn Profile"
             >
@@ -95,7 +139,7 @@ export default function Hero({ personal, photoSettings, stats }) {
               href={personal.instagram}
               target="_blank"
               rel="noreferrer"
-              className="p-3 rounded-full bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all duration-200"
+              className={`p-3 rounded-full transition-all duration-200 hover:-translate-y-1 ${theme.socialButton}`}
               aria-label="Instagram Profile"
               title="Instagram Profile"
             >
@@ -105,7 +149,7 @@ export default function Hero({ personal, photoSettings, stats }) {
           {personal.email && (
             <a
               href={`mailto:${personal.email}`}
-              className="p-3 rounded-full bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all duration-200"
+              className={`p-3 rounded-full transition-all duration-200 hover:-translate-y-1 ${theme.socialButton}`}
               aria-label="Send Email"
               title="Send Email"
             >
@@ -117,24 +161,28 @@ export default function Hero({ personal, photoSettings, stats }) {
         {/* Highlights / Quick Stats Bar */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
           {stats.map((stat, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center transform hover:scale-105 transition-all duration-300"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.42 + idx * 0.08 }}
+              whileHover={{ y: -5, scale: 1.03 }}
+              className={`p-4 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 ${theme.card}`}
             >
-              <span className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400 mb-1">
+              <span className={`text-2xl sm:text-3xl font-extrabold mb-1 ${theme.headingGradient}`}>
                 {stat.value}
               </span>
-              <span className="text-xs sm:text-sm text-slate-400 font-medium">
+              <span className={`text-xs sm:text-sm font-medium ${theme.textMuted}`}>
                 {stat.label}
               </span>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Scroll Down Indicator */}
-        <div className="mt-12 flex flex-col items-center text-slate-500 hover:text-slate-300 transition-colors animate-bounce">
+        <div className={`mt-12 flex flex-col items-center transition-colors animate-bounce ${theme.textSubtle}`}>
           <span className="text-xs font-semibold tracking-wider uppercase mb-1">Scroll Down</span>
-          <ArrowDown className="w-4 h-4 text-cyan-400" />
+          <ArrowDown className="w-4 h-4 text-sky-500" />
         </div>
       </div>
     </section>
