@@ -25,7 +25,7 @@ export const portfolioData = {
   // Exactly matching your animated portrait and real photo!
   photoSettings: {
     aiImage: "/images/portrait.png",        // Extracted animated portrait from nandish-8rj.pages.dev
-    realImage: "/images/nandish-real.jpeg", // Your uploaded original photo
+    realImage: "/images/nandish-real.jpg",  // Your uploaded original photo
     aiLabel: "AI Persona",
     realLabel: "Real Nandish",
     autoSwitchSeconds: 5,                  // Switches to real photo after 5 seconds if not hovered

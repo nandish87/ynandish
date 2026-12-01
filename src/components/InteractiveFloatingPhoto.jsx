@@ -4,7 +4,7 @@ import { Sparkles, ArrowUpRight } from 'lucide-react';
 
 export default function InteractiveFloatingPhoto({
   aiImage = "/images/portrait.png",
-  realImage = "/images/nandish-real.jpeg",
+  realImage = "/images/nandish-real.jpg",
   autoSwitchSeconds = 5,
   tooltipText = "Click the photo",
   theme,
@@ -214,7 +214,7 @@ export default function InteractiveFloatingPhoto({
             <img
               src={realImage}
               alt="Real Photo"
-              className="w-full h-full object-cover object-[50%_38%] scale-110 transition-all duration-700 hover:scale-115"
+              className="w-full h-full object-cover object-[55%_86%] scale-105 transition-all duration-700 hover:scale-110"
               style={{ filter: photoAtmosphere.realFilter }}
               loading="eager"
             />
