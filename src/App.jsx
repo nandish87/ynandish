@@ -12,18 +12,16 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [atmosphereMode, setAtmosphereMode] = useState('auto'); // 'auto' | 'day' | 'evening' | 'night'
-  const [autoAtmosphere, setAutoAtmosphere] = useState(() => getAtmosphereForHour());
+  const [activeAtmosphere, setActiveAtmosphere] = useState(() => getAtmosphereForHour());
 
-  // Automatically track local time of day when set to 'auto'
+  // Automatically track the visitor's local time of day
   useEffect(() => {
-    const syncTime = () => setAutoAtmosphere(getAtmosphereForHour());
+    const syncTime = () => setActiveAtmosphere(getAtmosphereForHour());
     syncTime();
     const interval = setInterval(syncTime, 60000);
     return () => clearInterval(interval);
   }, []);
 
-  const activeAtmosphere = atmosphereMode === 'auto' ? autoAtmosphere : atmosphereMode;
   const theme = ATMOSPHERES[activeAtmosphere] || ATMOSPHERES.day;
 
   // Top scroll progress bar
@@ -41,17 +39,11 @@ export default function App() {
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 via-indigo-500 to-rose-500 z-[60] pointer-events-none"
       />
 
-      {/* 3D Interactive Time-of-Day WebGL Sky & Geometric Atmosphere */}
+      {/* Natural Time-of-Day Sky Background (Sun & Clouds / Sunset & Clouds / Moon & Stars) */}
       <ThreeBackground atmosphere={activeAtmosphere} />
 
-      {/* Navigation Bar with Live Atmosphere Switcher */}
-      <Navbar
-        personal={portfolioData.personal}
-        theme={theme}
-        atmosphereMode={atmosphereMode}
-        activeAtmosphere={activeAtmosphere}
-        onChangeAtmosphere={setAtmosphereMode}
-      />
+      {/* Navigation Bar */}
+      <Navbar theme={theme} />
 
       {/* Main Content Sections */}
       <main className="relative z-10">
@@ -61,7 +53,6 @@ export default function App() {
           photoSettings={portfolioData.photoSettings}
           stats={portfolioData.stats}
           theme={theme}
-          activeAtmosphere={activeAtmosphere}
         />
 
         {/* About Me Section */}

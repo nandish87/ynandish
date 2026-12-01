@@ -1,58 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Mail, FolderGit2, Send, Sun, Sunset, Moon } from 'lucide-react';
+import { ArrowDown, Mail, FolderGit2, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import InteractiveFloatingPhoto from './InteractiveFloatingPhoto';
 
-export default function Hero({ personal, photoSettings, stats, theme, activeAtmosphere }) {
-  const atmosphereMeta = {
-    day: { icon: Sun, text: 'Daylight Atmosphere', color: 'text-amber-600' },
-    evening: { icon: Sunset, text: 'Evening Golden Hour', color: 'text-rose-600' },
-    night: { icon: Moon, text: 'Starlit Night Sky', color: 'text-cyan-300' },
-  }[activeAtmosphere] || { icon: Sun, text: 'Daylight Atmosphere', color: 'text-amber-600' };
-
-  const AtmoIcon = atmosphereMeta.icon;
-
+export default function Hero({ personal, photoSettings, stats, theme }) {
   return (
     <section
       id="hero"
       className="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center text-center z-10">
-        {/* Status & Live Time Atmosphere Pills */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-2.5 mb-6"
-        >
-          <div
-            className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs sm:text-sm font-medium backdrop-blur-md ${
-              theme.isDark
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                : 'bg-emerald-500/15 border-emerald-600/30 text-emerald-800'
-            }`}
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span>{personal.availability}</span>
-          </div>
-
-          <div
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-md ${theme.pillButton}`}
-          >
-            <AtmoIcon className={`w-3.5 h-3.5 ${atmosphereMeta.color}`} />
-            <span>{atmosphereMeta.text}</span>
-          </div>
-        </motion.div>
-
         {/* Hero Title */}
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.6, delay: 0.08 }}
           className={`text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-2 ${theme.textPrimary}`}
         >
           Hello, I'm <span className={theme.headingGradient}>{personal.name}</span>
@@ -62,7 +25,7 @@ export default function Hero({ personal, photoSettings, stats, theme, activeAtmo
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.18 }}
+          transition={{ duration: 0.7, delay: 0.16 }}
           className="w-full flex justify-center items-center my-4 sm:my-6"
         >
           <InteractiveFloatingPhoto
@@ -78,7 +41,7 @@ export default function Hero({ personal, photoSettings, stats, theme, activeAtmo
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.28 }}
+          transition={{ duration: 0.6, delay: 0.25 }}
           className={`max-w-2xl text-sm sm:text-base md:text-lg mb-8 leading-relaxed ${theme.textMuted}`}
         >
           {personal.bio}
@@ -88,7 +51,7 @@ export default function Hero({ personal, photoSettings, stats, theme, activeAtmo
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.36 }}
+          transition={{ duration: 0.6, delay: 0.34 }}
           className="flex flex-wrap items-center justify-center gap-4 mb-12"
         >
           <a
@@ -165,7 +128,7 @@ export default function Hero({ personal, photoSettings, stats, theme, activeAtmo
               key={idx}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.42 + idx * 0.08 }}
+              transition={{ duration: 0.5, delay: 0.4 + idx * 0.08 }}
               whileHover={{ y: -5, scale: 1.03 }}
               className={`p-4 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 ${theme.card}`}
             >
